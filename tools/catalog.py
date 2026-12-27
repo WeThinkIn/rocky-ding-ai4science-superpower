@@ -1,4 +1,4 @@
-"""Read the bilingual index. A missing review always remains unmarked."""
+"""Read the bilingual project catalog. A missing review always remains unmarked."""
 from datetime import date
 import json
 from pathlib import Path
@@ -63,9 +63,10 @@ def validate(data):
     require(models and len(set(models)) == len(models), "Missing or duplicate models")
     for model in models:
         text(model)
-    require(not (set(data["fields"]) & {"top", "reviews", "research", "examples", "disclosure"}),
+    sections = {"top", "workflow", "reviews", "research", "examples", "disclosure"}
+    require(not (set(data["fields"]) & sections),
             "A field name conflicts with a page section")
-    seen = set(data["fields"]) | {"top", "reviews", "research", "examples", "disclosure"}
+    seen = set(data["fields"]) | sections
     demos = set()
     for p in data["projects"]:
         key = p["id"]
@@ -142,13 +143,43 @@ def status(p, model, lang):
     return STATUS[record.get("status", "unknown")][LANGS.index(lang)]
 
 
+def platform_name(lang):
+    return "研究平台" if lang == "zh" else "Research Platform"
+
+
 def intro(lang):
     if lang == "zh":
-        return ("Rocky Ding 带领团队自主研发多个 AI Agent 集群，协同攻关数学与物理中的难题。"
-                "研究智能体追踪文献、检验算例、寻找反例并推导证明。形式化智能体把论证写成 Lean 4 代码，交由内核检查。")
-    return ("Rocky Ding leads a team that builds and runs clusters of AI agents to tackle open problems in mathematics and physics. "
-            "Research agents trace the literature, test examples, search for counterexamples and develop proofs. "
-            "Formalization agents translate the arguments into Lean 4 for the kernel to check.")
+        return ("Rocky Ding 带领团队自主研发多个 AI Agent 集群，致力于拓展数学、物理与人工智能的研究边界。"
+                "智能体根据每轮计算、数学审阅和形式化验证的结果，调整下一轮的研究计划、任务分工与推理策略。"
+                "在一次次推导、检验与修正中，集群持续自我迭代与进化。")
+    return ("Rocky Ding leads a team that builds AI agent clusters in-house to push the frontiers of mathematics, physics and AI. "
+            "After each round of calculations, mathematical review and formal verification, the agents revise their plans, redistribute tasks and refine their reasoning. "
+            "This feedback helps the clusters evolve as they tackle new problems.")
+
+
+def workflow(lang):
+    """The same research process appears on GitHub and on the website."""
+    if lang == "zh":
+        return "从科学问题到可复现的研究成果", [
+            ("任务规划与文献梳理",
+             "研究类智能体梳理原始文献，厘清已有结论及其适用条件，再将待解问题拆分为子任务，安排研究顺序。"),
+            ("数学计算与证明推导",
+             "智能体从数值计算与符号推演中提炼规律，构造公式，推导关键引理，并据此完成证明。"),
+            ("实例测试与数学审阅",
+             "智能体用典型实例和边界情形检验公式，逐步审查论证。形式化智能体将证明写成 Lean 4 代码，交由内核检查。"),
+            ("论文编写与成果交付",
+             "研究类智能体撰写论文，并交付证明源码、复现说明和验证报告，方便读者独立复核。"),
+        ]
+    return "From an open problem to a reproducible result", [
+        ("Planning and literature review",
+         "Research agents review primary sources, check which results apply and plan the steps needed to solve the problem."),
+        ("Computation and proof",
+         "The agents use numerical and symbolic calculations to find patterns, derive formulas and prove the lemmas needed for the argument."),
+        ("Testing and review",
+         "The agents test formulas on examples and edge cases, then review the logic of each proof. Formalization agents write Lean 4 proofs for the kernel to check."),
+        ("Papers and reproducible code",
+         "Research agents write the paper and provide the proof code, instructions and verification reports so readers can reproduce the results."),
+    ]
 
 
 def invitation(lang):

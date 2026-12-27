@@ -1,4 +1,4 @@
-# Contributing to the research index
+# Contributing to the research platform
 
 [English home](README.md) · [中文首页](README.zh-CN.md) · [Model review records](REVIEWS.md)
 
@@ -8,7 +8,7 @@
 
 For a mathematical correction, identify the preprint, the relevant page and a permalink to the corresponding theorem. For a reproduction problem, include the repository, full commit, toolchain, command and the smallest useful excerpt of the error. Remove credentials, personal paths and unpublished material. For changes to a proof itself, use the original project repository.
 
-This research index is licensed under [Apache-2.0](LICENSE). Please submit only material you have the right to contribute under these terms.
+This research platform is licensed under [Apache-2.0](LICENSE). Please submit only material you have the right to contribute under these terms.
 
 ## Update the catalog
 
@@ -49,6 +49,6 @@ Open [`docs/index.html`](docs/index.html) in a browser from a local checkout. Th
 
 欢迎通过 [Issues](https://github.com/WeThinkIn/rocky-ding-ai4science-superpower/issues/new) 提交猜想、补充文献或指出陈述与证明的差异。请尽量附上原始题面、来源、假设和一个可检验的例子。复现问题请附项目名、提交号、工具链、命令和必要的报错片段，去除账号信息、本地路径和未公开材料。
 
-本研究目录采用 [Apache-2.0](LICENSE) 许可证。请确认自己有权按该许可提交相关内容。
+本研究平台采用 [Apache-2.0](LICENSE) 许可证。请确认自己有权按该许可提交相关内容。
 
 新增项目时编辑 `catalog.json`，填写数学或物理分类、中英文说明、预印本与固定提交号。附有 Lean 证明时再填写 `proof`。增加模型只需在 `models` 中加入模型名，既有项目不会自动获勾。只有相应审议结果得到确认，才将该项目下的该模型记为 `passed`。公开报告可以链接，本地记录只注明来源。运行上方三个命令再提交更改。

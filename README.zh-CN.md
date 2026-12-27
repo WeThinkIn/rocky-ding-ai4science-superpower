@@ -2,11 +2,22 @@
 
 [![Rocky Ding’s AI4Science Superpower](docs/assets/banner.svg)](https://wethinkin.github.io/rocky-ding-ai4science-superpower/zh/)
 
-[English](README.md) · [交互式研究目录](https://wethinkin.github.io/rocky-ding-ai4science-superpower/zh/) · [审议来源](REVIEWS.md) · [Lean 复核](verification/README.md) · [提出问题](https://github.com/WeThinkIn/rocky-ding-ai4science-superpower/issues/new)
+[English](README.md) · [研究平台](https://wethinkin.github.io/rocky-ding-ai4science-superpower/zh/) · [审议来源](REVIEWS.md) · [Lean 复核](verification/README.md) · [提出问题](https://github.com/WeThinkIn/rocky-ding-ai4science-superpower/issues/new)
 
-Rocky Ding 带领团队自主研发多个 AI Agent 集群，协同攻关数学与物理中的难题。研究智能体追踪文献、检验算例、寻找反例并推导证明。形式化智能体把论证写成 Lean 4 代码，交由内核检查。
+Rocky Ding 带领团队自主研发多个 AI Agent 集群，致力于拓展数学、物理与人工智能的研究边界。智能体根据每轮计算、数学审阅和形式化验证的结果，调整下一轮的研究计划、任务分工与推理策略。在一次次推导、检验与修正中，集群持续自我迭代与进化。
 
 **欢迎复现证明、质疑假设、提出新问题，和我们一起走向通用人工智能（AGI）。**
+
+## 从科学问题到可复现的研究成果
+
+1. **任务规划与文献梳理**<br>
+   研究类智能体梳理原始文献，厘清已有结论及其适用条件，再将待解问题拆分为子任务，安排研究顺序。
+2. **数学计算与证明推导**<br>
+   智能体从数值计算与符号推演中提炼规律，构造公式，推导关键引理，并据此完成证明。
+3. **实例测试与数学审阅**<br>
+   智能体用典型实例和边界情形检验公式，逐步审查论证。形式化智能体将证明写成 Lean 4 代码，交由内核检查。
+4. **论文编写与成果交付**<br>
+   研究类智能体撰写论文，并交付证明源码、复现说明和验证报告，方便读者独立复核。
 
 ## 大模型同行审议
 
@@ -69,10 +80,10 @@ $$
 
 ## 参与研究
 
-欢迎对照预印本与形式化定理。若发现假设遗漏或复现问题，请附上定理名和提交号。推荐新猜想时，请提供精确题面与原始文献。
+反馈证明或复现问题时，请附上定理名和提交号。推荐新猜想时，请提供精确题面与原始文献。
 
-[发起讨论](https://github.com/WeThinkIn/rocky-ding-ai4science-superpower/issues/new) · [维护指南](CONTRIBUTING.md) · [机器可读目录](catalog.json)
+[发起讨论](https://github.com/WeThinkIn/rocky-ding-ai4science-superpower/issues/new) · [维护指南](CONTRIBUTING.md) · [项目数据](catalog.json)
 
 ## 许可证
 
-本研究目录采用 [Apache-2.0](LICENSE) 许可证。链接的论文和代码仓库沿用各自的许可条款。
+本研究平台采用 [Apache-2.0](LICENSE) 许可证。链接的论文和代码仓库沿用各自的许可条款。

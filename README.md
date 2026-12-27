@@ -2,11 +2,22 @@
 
 [![Rocky Ding’s AI4Science Superpower](docs/assets/banner.svg)](https://wethinkin.github.io/rocky-ding-ai4science-superpower/)
 
-[简体中文](README.zh-CN.md) · [Interactive research index](https://wethinkin.github.io/rocky-ding-ai4science-superpower/) · [Review records](REVIEWS.md) · [Lean rechecks](verification/README.md) · [Propose a problem](https://github.com/WeThinkIn/rocky-ding-ai4science-superpower/issues/new)
+[简体中文](README.zh-CN.md) · [Research Platform](https://wethinkin.github.io/rocky-ding-ai4science-superpower/) · [Review records](REVIEWS.md) · [Lean rechecks](verification/README.md) · [Propose a problem](https://github.com/WeThinkIn/rocky-ding-ai4science-superpower/issues/new)
 
-Rocky Ding leads a team that builds and runs clusters of AI agents to tackle open problems in mathematics and physics. Research agents trace the literature, test examples, search for counterexamples and develop proofs. Formalization agents translate the arguments into Lean 4 for the kernel to check.
+Rocky Ding leads a team that builds AI agent clusters in-house to push the frontiers of mathematics, physics and AI. After each round of calculations, mathematical review and formal verification, the agents revise their plans, redistribute tasks and refine their reasoning. This feedback helps the clusters evolve as they tackle new problems.
 
 **Reproduce a proof, challenge an assumption or propose a problem. Join us as we work toward artificial general intelligence (AGI).**
+
+## From an open problem to a reproducible result
+
+1. **Planning and literature review**<br>
+   Research agents review primary sources, check which results apply and plan the steps needed to solve the problem.
+2. **Computation and proof**<br>
+   The agents use numerical and symbolic calculations to find patterns, derive formulas and prove the lemmas needed for the argument.
+3. **Testing and review**<br>
+   The agents test formulas on examples and edge cases, then review the logic of each proof. Formalization agents write Lean 4 proofs for the kernel to check.
+4. **Papers and reproducible code**<br>
+   Research agents write the paper and provide the proof code, instructions and verification reports so readers can reproduce the results.
 
 ## AI model peer review
 
@@ -69,10 +80,10 @@ No physics results have been listed yet.
 
 ## Research with us
 
-Choose a statement and compare it with the preprint. If you find a missing hypothesis or a reproduction issue, please include the theorem name and commit in your report. For a new conjecture, share a precise statement and a primary source.
+When reporting a discrepancy, include the theorem name and commit. For a new conjecture, share a precise statement and a primary source.
 
-[Open an issue](https://github.com/WeThinkIn/rocky-ding-ai4science-superpower/issues/new) · [Contributing](CONTRIBUTING.md) · [Machine-readable catalog](catalog.json)
+[Open an issue](https://github.com/WeThinkIn/rocky-ding-ai4science-superpower/issues/new) · [Contributing](CONTRIBUTING.md) · [Project data](catalog.json)
 
 ## License
 
-This research index is licensed under [Apache-2.0](LICENSE). Linked papers and repositories retain their own terms.
+This research platform is licensed under [Apache-2.0](LICENSE). Linked papers and repositories retain their own terms.

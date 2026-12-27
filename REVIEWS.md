@@ -8,9 +8,9 @@ A check mark means the project passed review by that model. Rocky Ding confirms 
 
 勾选表示相应模型的审议已通过。Rocky Ding 确认了本地审议结果，详细记录保留在本地。模型审议、Lean 内核检查和期刊同行评审是三个独立环节。
 
-The unit of review is the project. No public transcript, reviewed commit, date or model configuration has been supplied for the local reviews. The commits linked under Lean checks identify the code examined for this index. A check mark conveys no endorsement from the model provider.
+The unit of review is the project. No public transcript, reviewed commit, date or model configuration has been supplied for the local reviews. The commits linked under Lean checks identify the code examined for this platform. A check mark conveys no endorsement from the model provider.
 
-本地审议按项目记录。没有公开的逐份审议报告、审议版本、日期或模型配置。Lean 复核链接中的提交号只标识本目录核验的源码版本。勾选不代表模型提供方背书。
+本地审议按项目记录。没有公开的逐份审议报告、审议版本、日期或模型配置。Lean 复核链接中的提交号只标识本平台核验的源码版本。勾选不代表模型提供方背书。
 
 ## Hoffman
 
@@ -34,4 +34,4 @@ The unit of review is the project. No public transcript, reviewed commit, date o
 
 A dash (—) means no outcome has been recorded. Only an explicit `passed` record earns a check. See the [catalog](catalog.json) for the individual entries and [contribution guide](CONTRIBUTING.md) to suggest a correction.
 
-横线表示尚无结论记录。只有显式记录为 `passed` 才会显示勾选。详见[原始目录](catalog.json)及[更正指引](CONTRIBUTING.md)。
+横线表示尚无结论记录。只有显式记录为 `passed` 才会显示勾选。详见[项目数据](catalog.json)及[更正指引](CONTRIBUTING.md)。

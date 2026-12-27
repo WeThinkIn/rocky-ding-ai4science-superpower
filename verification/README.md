@@ -27,7 +27,7 @@ This was a check of existing compiled files. The [original project's build recor
 
 Install Git, Python 3.10+ and the Lean 4.33.1 toolchain with Lake. Use an x86-64 Linux environment for the pinned theta dependencies. The [Hoffman guide](https://github.com/WeThinkIn/hoffman-switching-lean4/blob/170722534b4e796852ab0da09626d07a6e730e6d/Hoffman_Lean4/REPRODUCE.md) and [theta guide](https://github.com/WeThinkIn/arithmetic-theta-lean4-palomar/blob/8a87b04878421f5aa98d939e8abc6d9afd499312/ArithmeticTheta_Lean4/REPRODUCE.md) cover disk space, memory and offline preparation.
 
-Run these commands from the index repository. The two project checkouts are placed in a separate temporary directory.
+Run these commands from the research platform repository. The two project checkouts are placed in a separate temporary directory.
 
 ~~~sh
 work=$(mktemp -d)
@@ -64,4 +64,4 @@ Compare the checks and the declaration names. Elapsed time, job count and cache 
 - **Hoffman** 的首次离线构建中断后保留了外部依赖的编译文件，重新编译全部 78 个项目模块。60 项原始签名、150 份定理公理报告与 65 个原始模块的比对均通过。两个 Lean 实现和 Python 实现在 33,916 个矩阵上结果一致，随后完成了全新内核重放。附录 C 的单独枚举不在形式化范围内。
 - **算术 Theta** 逐一核对了 1,199 个源码与编译文件的哈希，再用已有编译文件重跑 103 项精确类型和公理检查，均与公开记录相符。本轮未重新编译这 1,199 个模块。新下载仓库时需先按上面的命令下载依赖、完成全量构建。整篇 Palomar 语义验收另行进行。
 
-上方第一组命令核对目录中保存的报告与公开源码，第二组命令在本地执行证明检查。模型审议、论文解读与优先权问题不在这些脚本的验证范围内。
+上方第一组命令核对平台仓库中保存的报告与公开源码，第二组命令在本地执行证明检查。模型审议、论文解读与优先权问题不在这些脚本的验证范围内。

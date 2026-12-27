@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate or check the public index with Python 3.10+ and no dependencies."""
+"""Generate or check the research platform with Python 3.10+ and no dependencies."""
 import argparse
 
 from catalog import ROOT, load

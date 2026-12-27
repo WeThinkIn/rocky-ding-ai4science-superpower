@@ -1,5 +1,5 @@
 """Render both GitHub landing pages and a provenance table from catalog.json."""
-from catalog import empty, intro, invitation, links, review_note, status
+from catalog import empty, intro, invitation, links, platform_name, review_note, status, workflow
 
 NOTICE = "<!-- Generated from catalog.json with tools/build.py. See CONTRIBUTING.md. -->"
 
@@ -38,15 +38,18 @@ def readme(data, lang):
     site = data.get("website", "") + ("zh/" if zh else "")
     nav = [("English", "README.md") if zh else ("简体中文", "README.zh-CN.md")]
     if "website" in data:
-        nav.append((tr("Interactive research index", "交互式研究目录"), site))
+        nav.append((platform_name(lang), site))
     nav += [(tr("Review records", "审议来源"), "REVIEWS.md"),
             (tr("Lean rechecks", "Lean 复核"), "verification/README.md"),
             (tr("Propose a problem", "提出问题"), f"{repo}/issues/new")]
     banner = f"![{data['name']}](docs/assets/banner.svg)"
     if "website" in data:
         banner = f"[{banner}]({site})"
-    parts = [NOTICE, banner, bullet_links(nav),
-             intro(lang), f"**{invitation(lang)}**",
+    heading, stages = workflow(lang)
+    process = "\n".join(f"{i}. **{title}**<br>\n   {body}"
+                        for i, (title, body) in enumerate(stages, 1))
+    parts = [NOTICE, banner, bullet_links(nav), intro(lang), f"**{invitation(lang)}**",
+             "## " + heading, process,
              "## " + tr("AI model peer review", "大模型同行审议"),
              review_table(data, lang), review_note(lang)]
     for key, name in data["fields"].items():
@@ -80,13 +83,13 @@ def readme(data, lang):
                 extra.append((tr("Try the example", "交互算例"), f"{site}#demo-{p['id']}"))
             parts.append(bullet_links(extra))
     parts += ["## " + tr("Research with us", "参与研究"),
-              tr("Choose a statement and compare it with the preprint. If you find a missing hypothesis or a reproduction issue, please include the theorem name and commit in your report. For a new conjecture, share a precise statement and a primary source.",
-                 "欢迎对照预印本与形式化定理。若发现假设遗漏或复现问题，请附上定理名和提交号。推荐新猜想时，请提供精确题面与原始文献。"),
+              tr("When reporting a discrepancy, include the theorem name and commit. For a new conjecture, share a precise statement and a primary source.",
+                 "反馈证明或复现问题时，请附上定理名和提交号。推荐新猜想时，请提供精确题面与原始文献。"),
               bullet_links([(tr("Open an issue", "发起讨论"), f"{repo}/issues/new"),
                             (tr("Contributing", "维护指南"), "CONTRIBUTING.md"),
-                            (tr("Machine-readable catalog", "机器可读目录"), "catalog.json")])]
+                            (tr("Project data", "项目数据"), "catalog.json")])]
     parts += ["## " + tr("License", "许可证"),
-              tr("This research index is licensed under", "本研究目录采用")
+              tr("This research platform is licensed under", "本研究平台采用")
               + f" [{data['license']}](LICENSE)"
               + tr(". Linked papers and repositories retain their own terms.",
                    " 许可证。链接的论文和代码仓库沿用各自的许可条款。")]
@@ -99,9 +102,9 @@ def reviews(data):
              review_note("en"), review_note("zh"),
              ("The unit of review is the project. No public transcript, reviewed commit, date or model configuration "
               "has been supplied for the local reviews. The commits linked under Lean checks identify the code "
-              "examined for this index. A check mark conveys no endorsement from the model provider."),
+              "examined for this platform. A check mark conveys no endorsement from the model provider."),
              ("本地审议按项目记录。没有公开的逐份审议报告、审议版本、日期或模型配置。"
-              "Lean 复核链接中的提交号只标识本目录核验的源码版本。勾选不代表模型提供方背书。")]
+              "Lean 复核链接中的提交号只标识本平台核验的源码版本。勾选不代表模型提供方背书。")]
     for p in data["projects"]:
         parts += [f"## {p['id'].title()}",
                   f"[{p['title']['en']} · {p['title']['zh']}]({links(p, 'en')['repo']})"]
@@ -120,5 +123,5 @@ def reviews(data):
     parts += ["## Reading the table · 如何读取表格",
               ("A dash (—) means no outcome has been recorded. Only an explicit `passed` record earns a check. "
                "See the [catalog](catalog.json) for the individual entries and [contribution guide](CONTRIBUTING.md) to suggest a correction."),
-              "横线表示尚无结论记录。只有显式记录为 `passed` 才会显示勾选。详见[原始目录](catalog.json)及[更正指引](CONTRIBUTING.md)。"]
+              "横线表示尚无结论记录。只有显式记录为 `passed` 才会显示勾选。详见[项目数据](catalog.json)及[更正指引](CONTRIBUTING.md)。"]
     return "\n\n".join(parts) + "\n"

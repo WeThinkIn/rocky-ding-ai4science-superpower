@@ -4,7 +4,7 @@ import json
 import re
 from string import Template
 
-from catalog import ROOT, empty, intro, invitation, links, review_note, status
+from catalog import ROOT, empty, intro, invitation, links, platform_name, review_note, status, workflow
 
 
 def template(filename, **values):
@@ -106,7 +106,7 @@ def web_metadata(data, lang):
         return ""
     base = data["website"]
     url = base + ("zh/" if lang == "zh" else "")
-    preview = base + "assets/share.png?v=2"
+    preview = base + "assets/share.png?v=3"
     projects = []
     for i, p in enumerate(data["projects"], 1):
         dest = links(p, lang)
@@ -170,17 +170,22 @@ def render(data, lang):
             result_sections.append(f'<section id="{key}" class="empty">{heading}<p>{note}</p></section>')
     examples = "\n".join(experiment(p, lang) for p in data["projects"] if "demo" in p)
     canonical = web_metadata(data, lang)
-    return template("page", page_title=escape(data["name"]) + tr("", " · 研究目录"),
+    workflow_title, stages = workflow(lang)
+    workflow_items = "\n".join(
+        f'<li><h3>{escape(title)}</h3><p>{escape(detail)}</p></li>'
+        for title, detail in stages
+    )
+    return template("page", page_title=escape(data["name"] + " · " + platform_name(lang)),
                     name=escape(data["name"]), license_id=data["license"], locale=tr("en", "zh-CN"),
-                    description=tr("Explore Rocky Ding’s AI4Science research in mathematics and physics, with preprints, reproducible Lean 4 proofs and model reviews.",
-                                   "探索 Rocky Ding 团队在数学与物理领域的研究，查阅预印本、可复现的 Lean 4 证明与大模型审议记录。"),
+                    description=tr("Explore Rocky Ding’s AI4Science research platform. Follow AI agents from literature review and mathematical discovery to papers and reproducible Lean 4 proofs.",
+                                   "探索 Rocky Ding 的 AI4Science 研究平台，了解自研 AI Agent 集群如何规划研究、推导证明、审阅数学论证并交付可复现成果。"),
                     base=tr(".", ".."), alt_lang=tr("zh-CN", "en"),
                     alternate=tr("./zh/index.html", "../index.html"), canonical=canonical,
-                    skip=tr("Skip to results", "跳至成果"), nav_title=tr("Sections", "目录"),
+                    skip=tr("Skip to results", "跳至成果"), nav_title=tr("Sections", "页面导航"),
                     reviews_link=tr("Model reviews", "模型审议"), research_link=tr("Research", "研究成果"),
                     example_link=tr("Examples", "交互算例"), switch=tr("中文", "English"), git=git,
-                    tagline=tr("Mathematics &amp; physics", "数学与物理"),
-                    mission=escape(intro(lang)),
+                    tagline=platform_name(lang), mission=escape(intro(lang)),
+                    workflow_title=escape(workflow_title), workflow_items=workflow_items,
                     art_alt=tr("Five signed vertices above a lattice", "格点曲面上方的五个带符号顶点"),
                     review_title=tr("AI model peer review", "大模型同行审议"),
                     review_link=tr("Review records", "审议来源"), table_head=header,

@@ -7,7 +7,7 @@ import unittest
 from urllib.parse import urlsplit
 
 from build import outputs
-from catalog import LANGS, ROOT, links, load, status, validate
+from catalog import LANGS, ROOT, intro, links, load, platform_name, status, validate, workflow
 from pages import render
 from readmes import readme
 
@@ -38,6 +38,20 @@ class CatalogTests(unittest.TestCase):
     def test_generated_files(self):
         for filename, content in outputs(self.data).items():
             self.assertEqual((ROOT / filename).read_bytes(), content.encode("utf-8"), filename)
+
+    def test_platform_workflow(self):
+        for lang in LANGS:
+            home = readme(self.data, lang)
+            site = render(self.data, lang)
+            heading, steps = workflow(lang)
+            self.assertEqual(len(steps), 4)
+            self.assertIn(f'<p class="eyebrow">{platform_name(lang)}</p>', site)
+            if "website" in self.data:
+                self.assertIn(f"[{platform_name(lang)}]", home)
+            for text in (intro(lang), heading, *(part for step in steps for part in step)):
+                self.assertIn(text, home)
+                self.assertIn(text, site)
+            self.assertIn('id="workflow"', site)
 
     def test_license(self):
         self.assertEqual(self.data["license"], "Apache-2.0")

@@ -1,4 +1,4 @@
-/* Typesetting for the research index. All artwork and fonts work offline. */
+/* Typesetting for the research platform. All artwork and fonts work offline. */
 :root {
   color-scheme: light;
   --navy: #071f32;
@@ -124,6 +124,56 @@ h2 {
 .text-link, .inlinks a { font-size: .91rem; font-weight: 600; }
 .text-link { display: inline-block; white-space: nowrap; }
 .text-link span { margin-left: .14rem; }
+.workflow {
+  padding-block: 2.55rem 2.25rem;
+  border-bottom: 1px solid #cadae1;
+}
+.workflow ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.8rem;
+  margin: 1.45rem 0 0;
+  padding: 0;
+  counter-reset: phase;
+  list-style: none;
+}
+.workflow li { counter-increment: phase; }
+.workflow h3 {
+  display: flex;
+  align-items: baseline;
+  gap: .62rem;
+  color: var(--text);
+  font-size: 1rem;
+  letter-spacing: -.02em;
+  line-height: 1.36;
+}
+.workflow h3::before {
+  content: counter(phase, decimal-leading-zero);
+  font: 600 .86rem/1.35 ui-monospace, Consolas, monospace;
+  color: var(--link);
+  letter-spacing: .02em;
+}
+.workflow p { text-wrap: pretty; color: var(--copy); margin-top: .58rem; font-size: .925rem; line-height: 1.62; }
+html:lang(zh) .workflow p { line-height: 1.8; text-wrap: balance; }
+html:lang(zh) .workflow h3 { letter-spacing: 0; }
+@media (min-width: 1001px) {
+  .workflow li {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 2;
+    align-content: start;
+    row-gap: 0;
+  }
+}
+@media (max-width: 1000px) {
+  .workflow ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.3rem 2rem; }
+}
+@media (max-width: 710px) {
+  .workflow { padding-block: 1.95rem 1.7rem; }
+  .workflow ol { grid-template-columns: 1fr; gap: 1.05rem; margin-top: 1.12rem; }
+  .workflow p { margin: .28rem 0 0 1.72rem; font-size: .9rem; }
+  .workflow h3 { font-size: .97rem; }
+}
 .ledger { padding-block: 2.7rem 2.9rem; }
 .table-scroll { overflow: auto; border-radius: 10px; border: 1px solid var(--muted); background: var(--white); }
 table { border-collapse: collapse; width: 100%; color: var(--text); }
