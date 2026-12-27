@@ -1,14 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 268" width="1280" height="268" role="img">
 <title>Rocky Ding’s AI4Science Superpower</title>
 <rect width="1280" height="268" rx="16" fill="#071f32"/>
-<g transform="translate(42 28) scale(.61)"><g stroke="#f3fcfa" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round" fill="none">
-<path d="M5 16 16 50 32 14 48 50 59 16M9 25 32 42 55 25" />
-<circle cx="32" cy="14" r="5.2" stroke="none" fill="#ffba71"/>
-<circle cx="32" cy="42" r="4.8" stroke="none" fill="#6aebd2"/></g></g>
+<g transform="translate(42 28) scale(.61)"><g stroke="#f3fcfa" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M15 53V12H36L49 23 36 35H15M30 35 49 53"/>
+<path d="M15 12 36 35" stroke="#6aebd2" stroke-width="2.5"/>
+<circle cx="15" cy="12" r="5.3" stroke="none" fill="#6aebd2"/>
+<circle cx="49" cy="23" r="5.3" stroke="none" fill="#ffba71"/>
+<circle cx="49" cy="53" r="4.8" stroke="none" fill="#6aebd2"/></g></g>
 <g font-family="Arial, Helvetica, sans-serif">
-<text x="96" y="55" font-size="20" font-weight="700" letter-spacing="2.4" fill="#6aebd2">WUJIE AI</text>
-<path d="M248 38V57" stroke="#426378" stroke-width="2"/>
-<text x="273" y="55" font-size="18" letter-spacing="2.7" fill="#bed6e2">MATHEMATICS &amp; PHYSICS</text>
+<text x="96" y="55" font-size="18" font-weight="700" letter-spacing="2.4" fill="#6aebd2">RESEARCH INDEX</text>
+<path d="M342 38V57" stroke="#426378" stroke-width="2"/>
+<text x="368" y="55" font-size="18" letter-spacing="2.7" fill="#bed6e2">MATHEMATICS &amp; PHYSICS</text>
 <text x="46" y="137" font-family="Georgia, 'Times New Roman', serif" font-size="70" fill="#f9fcfa">Rocky Ding’s</text>
 <text x="44" y="217" font-size="61" textLength="731" lengthAdjust="spacingAndGlyphs" font-weight="700" letter-spacing="-2.65" fill="#f9fcfa">AI4Science Superpower<tspan fill="#ffba71">.</tspan></text>
 </g>

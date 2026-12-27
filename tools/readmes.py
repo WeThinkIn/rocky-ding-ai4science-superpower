@@ -85,6 +85,11 @@ def readme(data, lang):
               bullet_links([(tr("Open an issue", "发起讨论"), f"{repo}/issues/new"),
                             (tr("Contributing", "维护指南"), "CONTRIBUTING.md"),
                             (tr("Machine-readable catalog", "机器可读目录"), "catalog.json")])]
+    parts += ["## " + tr("License", "许可证"),
+              tr("This research index is licensed under", "本研究目录采用")
+              + f" [{data['license']}](LICENSE)"
+              + tr(". Linked papers and repositories retain their own terms.",
+                   " 许可证。链接的论文和代码仓库沿用各自的许可条款。")]
     return "\n\n".join(parts) + "\n"
 
 

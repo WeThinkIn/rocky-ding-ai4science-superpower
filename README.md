@@ -4,7 +4,7 @@
 
 [简体中文](README.zh-CN.md) · [Interactive research index](https://wethinkin.github.io/rocky-ding-ai4science-superpower/) · [Review records](REVIEWS.md) · [Lean rechecks](verification/README.md) · [Propose a problem](https://github.com/WeThinkIn/rocky-ding-ai4science-superpower/issues/new)
 
-Rocky Ding leads the WuJie AI team in building and running clusters of AI agents to tackle open problems in mathematics and physics. Research agents trace the literature, test examples, search for counterexamples and develop proofs. Formalization agents translate the arguments into Lean 4 for the kernel to check.
+Rocky Ding leads a team that builds and runs clusters of AI agents to tackle open problems in mathematics and physics. Research agents trace the literature, test examples, search for counterexamples and develop proofs. Formalization agents translate the arguments into Lean 4 for the kernel to check.
 
 **Reproduce a proof, challenge an assumption or propose a problem. Join us as we work toward artificial general intelligence (AGI).**
 
@@ -72,3 +72,7 @@ No physics results have been listed yet.
 Choose a statement and compare it with the preprint. If you find a missing hypothesis or a reproduction issue, please include the theorem name and commit in your report. For a new conjecture, share a precise statement and a primary source.
 
 [Open an issue](https://github.com/WeThinkIn/rocky-ding-ai4science-superpower/issues/new) · [Contributing](CONTRIBUTING.md) · [Machine-readable catalog](catalog.json)
+
+## License
+
+This research index is licensed under [Apache-2.0](LICENSE). Linked papers and repositories retain their own terms.

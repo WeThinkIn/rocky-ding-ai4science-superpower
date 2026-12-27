@@ -39,6 +39,20 @@ class CatalogTests(unittest.TestCase):
         for filename, content in outputs(self.data).items():
             self.assertEqual((ROOT / filename).read_bytes(), content.encode("utf-8"), filename)
 
+    def test_license(self):
+        self.assertEqual(self.data["license"], "Apache-2.0")
+        license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
+        self.assertIn("Apache License", license_text)
+        self.assertIn("Version 2.0, January 2004", license_text)
+        self.assertIn("END OF TERMS AND CONDITIONS", license_text)
+        url = "https://github.com/" + self.data["repository"] + "/blob/main/LICENSE"
+        for lang in LANGS:
+            self.assertIn("[Apache-2.0](LICENSE)", readme(self.data, lang))
+            page = render(self.data, lang)
+            self.assertIn(f'rel="license" href="{url}">Apache-2.0</a>', page)
+            if "website" in self.data:
+                self.assertIn(f'"license": "{url}"', page)
+
     def test_html(self):
         pages = [ROOT / "docs/index.html", ROOT / "docs/zh/index.html"]
         for lang, filename in zip(LANGS, pages):

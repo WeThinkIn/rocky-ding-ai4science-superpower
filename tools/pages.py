@@ -106,7 +106,7 @@ def web_metadata(data, lang):
         return ""
     base = data["website"]
     url = base + ("zh/" if lang == "zh" else "")
-    preview = base + "assets/share.png"
+    preview = base + "assets/share.png?v=2"
     projects = []
     for i, p in enumerate(data["projects"], 1):
         dest = links(p, lang)
@@ -122,6 +122,7 @@ def web_metadata(data, lang):
     page = {
         "@context": "https://schema.org", "@type": "CollectionPage",
         "name": data["name"], "url": url, "image": preview,
+        "license": "https://github.com/" + data["repository"] + "/blob/main/LICENSE",
         "inLanguage": "zh-CN" if lang == "zh" else "en",
         "mainEntity": {"@type": "ItemList", "itemListElement": projects},
     }
@@ -170,9 +171,9 @@ def render(data, lang):
     examples = "\n".join(experiment(p, lang) for p in data["projects"] if "demo" in p)
     canonical = web_metadata(data, lang)
     return template("page", page_title=escape(data["name"]) + tr("", " · 研究目录"),
-                    name=escape(data["name"]), locale=tr("en", "zh-CN"),
+                    name=escape(data["name"]), license_id=data["license"], locale=tr("en", "zh-CN"),
                     description=tr("Explore Rocky Ding’s AI4Science research in mathematics and physics, with preprints, reproducible Lean 4 proofs and model reviews.",
-                                   "了解 Rocky Ding 领导的 WuJie AI 智能体集群的科研成果，查阅 Lean 4 证明与大模型审议记录。"),
+                                   "探索 Rocky Ding 团队在数学与物理领域的研究，查阅预印本、可复现的 Lean 4 证明与大模型审议记录。"),
                     base=tr(".", ".."), alt_lang=tr("zh-CN", "en"),
                     alternate=tr("./zh/index.html", "../index.html"), canonical=canonical,
                     skip=tr("Skip to results", "跳至成果"), nav_title=tr("Sections", "目录"),

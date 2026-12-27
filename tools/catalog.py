@@ -51,6 +51,7 @@ def bilingual(value):
 
 def validate(data):
     text(data["name"])
+    require(data["license"] == "Apache-2.0", "Unexpected catalog license")
     require(re.fullmatch(REPO, data["repository"]), "Invalid GitHub repository")
     if "website" in data:
         require(url_is_public_link(data["website"]) and data["website"].endswith("/"),
@@ -143,9 +144,9 @@ def status(p, model, lang):
 
 def intro(lang):
     if lang == "zh":
-        return ("Rocky Ding 带领 WuJie AI 团队自主研发多个 AI Agent 集群，协同攻关数学与物理中的难题。"
+        return ("Rocky Ding 带领团队自主研发多个 AI Agent 集群，协同攻关数学与物理中的难题。"
                 "研究智能体追踪文献、检验算例、寻找反例并推导证明。形式化智能体把论证写成 Lean 4 代码，交由内核检查。")
-    return ("Rocky Ding leads the WuJie AI team in building and running clusters of AI agents to tackle open problems in mathematics and physics. "
+    return ("Rocky Ding leads a team that builds and runs clusters of AI agents to tackle open problems in mathematics and physics. "
             "Research agents trace the literature, test examples, search for counterexamples and develop proofs. "
             "Formalization agents translate the arguments into Lean 4 for the kernel to check.")
 

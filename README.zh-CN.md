@@ -4,7 +4,7 @@
 
 [English](README.md) · [交互式研究目录](https://wethinkin.github.io/rocky-ding-ai4science-superpower/zh/) · [审议来源](REVIEWS.md) · [Lean 复核](verification/README.md) · [提出问题](https://github.com/WeThinkIn/rocky-ding-ai4science-superpower/issues/new)
 
-Rocky Ding 带领 WuJie AI 团队自主研发多个 AI Agent 集群，协同攻关数学与物理中的难题。研究智能体追踪文献、检验算例、寻找反例并推导证明。形式化智能体把论证写成 Lean 4 代码，交由内核检查。
+Rocky Ding 带领团队自主研发多个 AI Agent 集群，协同攻关数学与物理中的难题。研究智能体追踪文献、检验算例、寻找反例并推导证明。形式化智能体把论证写成 Lean 4 代码，交由内核检查。
 
 **欢迎复现证明、质疑假设、提出新问题，和我们一起走向通用人工智能（AGI）。**
 
@@ -72,3 +72,7 @@ $$
 欢迎对照预印本与形式化定理。若发现假设遗漏或复现问题，请附上定理名和提交号。推荐新猜想时，请提供精确题面与原始文献。
 
 [发起讨论](https://github.com/WeThinkIn/rocky-ding-ai4science-superpower/issues/new) · [维护指南](CONTRIBUTING.md) · [机器可读目录](catalog.json)
+
+## 许可证
+
+本研究目录采用 [Apache-2.0](LICENSE) 许可证。链接的论文和代码仓库沿用各自的许可条款。
