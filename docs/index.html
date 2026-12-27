@@ -4,12 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rocky Ding’s AI4Science Superpower</title>
-  <meta name="description" content="Explore WuJie AI’s mathematical research, Lean 4 proofs and model reviews, led by Rocky Ding.">
+  <meta name="description" content="Explore Rocky Ding’s AI4Science research in mathematics and physics, with preprints, reproducible Lean 4 proofs and model reviews.">
   <meta name="theme-color" content="#071f32">
   <meta property="og:title" content="Rocky Ding’s AI4Science Superpower">
-  <meta property="og:description" content="Explore WuJie AI’s mathematical research, Lean 4 proofs and model reviews, led by Rocky Ding.">
+  <meta property="og:description" content="Explore Rocky Ding’s AI4Science research in mathematics and physics, with preprints, reproducible Lean 4 proofs and model reviews.">
   <meta property="og:type" content="website">
-
+  <link rel="canonical" href="https://wethinkin.github.io/rocky-ding-ai4science-superpower/">
+  <meta property="og:url" content="https://wethinkin.github.io/rocky-ding-ai4science-superpower/">
+  <meta property="og:image" content="https://wethinkin.github.io/rocky-ding-ai4science-superpower/assets/share.png">
+  <meta property="og:image:alt" content="Rocky Ding’s AI4Science Superpower">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Rocky Ding’s AI4Science Superpower", "url": "https://wethinkin.github.io/rocky-ding-ai4science-superpower/", "image": "https://wethinkin.github.io/rocky-ding-ai4science-superpower/assets/share.png", "inLanguage": "en", "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "CreativeWork", "name": "Hoffman’s switching problem for sign matrices", "url": "https://github.com/WeThinkIn/hoffman-switching-lean4", "about": "Spectral graph theory and matrix analysis", "citation": {"@type": "ScholarlyArticle", "name": "Hoffman's switching problem for symmetric sign matrices", "url": "https://doi.org/10.5281/zenodo.25594660", "datePublished": "2026-12-24"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "CreativeWork", "name": "Linear relations among lattice theta series", "url": "https://github.com/WeThinkIn/arithmetic-theta-lean4-palomar", "about": "Number theory and arithmetic geometry", "citation": {"@type": "ScholarlyArticle", "name": "A Proof of the Purely Arithmetic Characterization of Linear Relations among Theta Series of Quadratic Lattices", "url": "https://doi.org/10.5281/zenodo.23938214", "datePublished": "2026-11-04"}}}]}}</script>
   <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
   <link rel="alternate" hreflang="zh-CN" href="./zh/index.html">
   <link rel="stylesheet" href="./assets/index.css">
@@ -37,7 +44,7 @@
       <div class="identity">
         <p class="eyebrow">Mathematics &amp; physics</p>
         <h1><em>Rocky Ding’s</em> AI4Science Superpower<span>.</span></h1>
-        <p class="mission">Rocky Ding leads the development of WuJie AI’s in-house agent clusters to tackle open problems in mathematics and physics. Research agents trace the literature, test examples, search for counterexamples and develop proofs. Formalization agents translate the arguments into Lean 4 for the kernel to check.</p>
+        <p class="mission">Rocky Ding leads the WuJie AI team in building and running clusters of AI agents to tackle open problems in mathematics and physics. Research agents trace the literature, test examples, search for counterexamples and develop proofs. Formalization agents translate the arguments into Lean 4 for the kernel to check.</p>
       </div>
       <img class="illustration" src="./assets/surface.svg" alt="Five signed vertices above a lattice" width="612" height="368">
     </div>
@@ -54,7 +61,7 @@
 <tr><th scope="row"><a class="row-link" href="#theta">Linear relations among lattice theta series</a></th><td><a class="review" href="https://github.com/WeThinkIn/rocky-ding-ai4science-superpower/blob/main/REVIEWS.md#theta"><span class="pass"><span aria-hidden="true">✓</span>Passed</span></a></td><td><a class="review" href="https://github.com/WeThinkIn/rocky-ding-ai4science-superpower/blob/main/REVIEWS.md#theta"><span class="pass"><span aria-hidden="true">✓</span>Passed</span></a></td></tr></tbody>
       </table>
     </div>
-    <p class="note" id="disclosure">Rocky Ding confirms that the checked projects passed local review by the indicated models. Detailed records remain local. Model review, Lean kernel checking and journal peer review are separate processes.</p>
+    <p class="note" id="disclosure">A check mark means the project passed review by that model. Rocky Ding confirms the local results. Detailed records remain private. Model review, Lean kernel checking and journal peer review are separate processes.</p>
   </section>
   <div class="wrap results" id="research">
     <div class="section-title">
@@ -74,9 +81,9 @@
             </a>
             <details>
             <summary>What the formalization covers</summary>
-            <p class="formula">min<sub>D</sub> λ<sub>i</sub>(DRD + J<sub>n</sub>) = min<sub>s</sub> λ<sub>i</sub>(R + ss<sup>T</sup>) ≤ F<sub>i</sub>(λ<sub>i</sub>(R))</p><p>Here D is a diagonal sign matrix, Jₙ is the all-ones matrix and s is a sign vector. The eigenvalues are ordered from largest to smallest, with multiplicity.</p>
+            <p class="formula">min<sub>D</sub> λ<sub>i</sub>(DRD + J<sub>n</sub>) = min<sub>s</sub> λ<sub>i</sub>(R + ss<sup>T</sup>) ≤ F<sub>i</sub>(λ<sub>i</sub>(R))</p><p>Here R is a symmetric sign matrix, D is a diagonal sign matrix, Jₙ is the all-ones matrix and s is a sign vector. The eigenvalues are ordered from largest to smallest, with multiplicity.</p>
             <p>Verification covers 78 modules, 60 original signatures and axiom reports for 150 theorems. It also replays the declarations in a fresh Lean kernel.</p>
-            <p>To recover the original inequality, set the threshold t to the original i-th largest eigenvalue x. The separate enumeration in Appendix C lies outside the Lean proof.</p>
+            <p>To recover Alan J. Hoffman’s question (ICM 1974, item 6), set the threshold t in the Lean statement to the original i-th largest eigenvalue x. The separate enumeration in Appendix C lies outside the Lean proof.</p>
             <div class="inlinks"><a class="" href="https://github.com/WeThinkIn/hoffman-switching-lean4/blob/170722534b4e796852ab0da09626d07a6e730e6d/Hoffman_Lean4/HoffmanRoots.lean#L38-L96">Original statement</a> <a class="" href="https://github.com/WeThinkIn/hoffman-switching-lean4/blob/170722534b4e796852ab0da09626d07a6e730e6d/Hoffman_Lean4/Review/Lean/ReviewUniform.lean#L80-L89">All indices at once</a> <a class="" href="https://github.com/WeThinkIn/hoffman-switching-lean4/blob/170722534b4e796852ab0da09626d07a6e730e6d/Hoffman_Lean4/READING_GUIDE.md">Reading guide</a> <a class="" href="https://github.com/WeThinkIn/hoffman-switching-lean4/blob/170722534b4e796852ab0da09626d07a6e730e6d/Hoffman_Lean4/verification/ReleaseBuild.json">Project report</a> <a class="" href="https://github.com/WeThinkIn/hoffman-switching-lean4/tree/170722534b4e796852ab0da09626d07a6e730e6d">170722534b</a></div>
           </details>
           </div>
@@ -137,7 +144,7 @@
       <button type="button" data-signs="+-+-+">Minimum</button>
     </div>
   </div>
-  <p class="explain">The algorithm reads 15 entries and returns a value of 2. Among all 32 sign choices, the minimum is the unique root of x³ − 8x² + 8 = 0 in (1, 2).</p>
+  <p class="explain">The algorithm reads 15 entries and chooses signs giving a third eigenvalue of 2. Among all 32 sign choices, the minimum is the unique root of x³ − 8x² + 8 = 0 in (1, 2).</p>
   <a class="text-link" href="https://github.com/WeThinkIn/hoffman-switching-lean4/blob/170722534b4e796852ab0da09626d07a6e730e6d/Hoffman_Lean4/Review/Lean/ReviewCycle.lean#L29-L44">See the Lean example <span aria-hidden="true">↗</span></a>
 </article>
 <article class="experiment" id="demo-theta">

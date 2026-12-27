@@ -1,10 +1,10 @@
 <!-- Generated from catalog.json with tools/build.py. See CONTRIBUTING.md. -->
 
-# ![Rocky Ding’s AI4Science Superpower](docs/assets/banner.svg)
+[![Rocky Ding’s AI4Science Superpower](docs/assets/banner.svg)](https://wethinkin.github.io/rocky-ding-ai4science-superpower/)
 
-[简体中文](README.zh-CN.md) · [Review records](REVIEWS.md) · [Lean rechecks](verification/README.md) · [Propose a problem](https://github.com/WeThinkIn/rocky-ding-ai4science-superpower/issues/new)
+[简体中文](README.zh-CN.md) · [Interactive research index](https://wethinkin.github.io/rocky-ding-ai4science-superpower/) · [Review records](REVIEWS.md) · [Lean rechecks](verification/README.md) · [Propose a problem](https://github.com/WeThinkIn/rocky-ding-ai4science-superpower/issues/new)
 
-Rocky Ding leads the development of WuJie AI’s in-house agent clusters to tackle open problems in mathematics and physics. Research agents trace the literature, test examples, search for counterexamples and develop proofs. Formalization agents translate the arguments into Lean 4 for the kernel to check.
+Rocky Ding leads the WuJie AI team in building and running clusters of AI agents to tackle open problems in mathematics and physics. Research agents trace the literature, test examples, search for counterexamples and develop proofs. Formalization agents translate the arguments into Lean 4 for the kernel to check.
 
 **Reproduce a proof, challenge an assumption or propose a problem. Join us as we work toward artificial general intelligence (AGI).**
 
@@ -15,7 +15,7 @@ Rocky Ding leads the development of WuJie AI’s in-house agent clusters to tack
 | [Hoffman switching](https://github.com/WeThinkIn/hoffman-switching-lean4) | [✅ Passed](REVIEWS.md#hoffman) | [✅ Passed](REVIEWS.md#hoffman) |
 | [Arithmetic theta series](https://github.com/WeThinkIn/arithmetic-theta-lean4-palomar) | [✅ Passed](REVIEWS.md#theta) | [✅ Passed](REVIEWS.md#theta) |
 
-Rocky Ding confirms that the checked projects passed local review by the indicated models. Detailed records remain local. Model review, Lean kernel checking and journal peer review are separate processes.
+A check mark means the project passed review by that model. Rocky Ding confirms the local results. Detailed records remain private. Model review, Lean kernel checking and journal peer review are separate processes.
 
 ## Mathematics
 
@@ -31,15 +31,15 @@ $$
 \min_D \lambda_i(DRD+J_n) = \min_{s\in\lbrace -1,1\rbrace^n} \lambda_i(R+ss^{\mathsf T}) \le F_i(\lambda_i(R)).
 $$
 
-Here D is a diagonal sign matrix, Jₙ is the all-ones matrix and s is a sign vector. The eigenvalues are ordered from largest to smallest, with multiplicity.
+Here R is a symmetric sign matrix, D is a diagonal sign matrix, Jₙ is the all-ones matrix and s is a sign vector. The eigenvalues are ordered from largest to smallest, with multiplicity.
 
 A deterministic algorithm also chooses a single switch that gives explicit upper bounds at all indices simultaneously. The five-cycle example shows why this need not give a minimum at every index.
 
 **Lean 4.33.1** · [`HoffmanReview.hoffman`](https://github.com/WeThinkIn/hoffman-switching-lean4/blob/170722534b4e796852ab0da09626d07a6e730e6d/Hoffman_Lean4/Review/Lean/ReviewStatement.lean#L136-L146)
 
-Verification covers 78 modules, 60 original signatures and axiom reports for 150 theorems. It also replays the declarations in a fresh Lean kernel. To recover the original inequality, set the threshold t to the original i-th largest eigenvalue x. The separate enumeration in Appendix C lies outside the Lean proof.
+Verification covers 78 modules, 60 original signatures and axiom reports for 150 theorems. It also replays the declarations in a fresh Lean kernel. To recover Alan J. Hoffman’s question (ICM 1974, item 6), set the threshold t in the Lean statement to the original i-th largest eigenvalue x. The separate enumeration in Appendix C lies outside the Lean proof.
 
-[Original statement](https://github.com/WeThinkIn/hoffman-switching-lean4/blob/170722534b4e796852ab0da09626d07a6e730e6d/Hoffman_Lean4/HoffmanRoots.lean#L38-L96) · [All indices at once](https://github.com/WeThinkIn/hoffman-switching-lean4/blob/170722534b4e796852ab0da09626d07a6e730e6d/Hoffman_Lean4/Review/Lean/ReviewUniform.lean#L80-L89) · [Reading guide](https://github.com/WeThinkIn/hoffman-switching-lean4/blob/170722534b4e796852ab0da09626d07a6e730e6d/Hoffman_Lean4/READING_GUIDE.md) · [Reproduce](https://github.com/WeThinkIn/hoffman-switching-lean4/blob/170722534b4e796852ab0da09626d07a6e730e6d/Hoffman_Lean4/REPRODUCE.md) · [Project report](https://github.com/WeThinkIn/hoffman-switching-lean4/blob/170722534b4e796852ab0da09626d07a6e730e6d/Hoffman_Lean4/verification/ReleaseBuild.json)
+[Original statement](https://github.com/WeThinkIn/hoffman-switching-lean4/blob/170722534b4e796852ab0da09626d07a6e730e6d/Hoffman_Lean4/HoffmanRoots.lean#L38-L96) · [All indices at once](https://github.com/WeThinkIn/hoffman-switching-lean4/blob/170722534b4e796852ab0da09626d07a6e730e6d/Hoffman_Lean4/Review/Lean/ReviewUniform.lean#L80-L89) · [Reading guide](https://github.com/WeThinkIn/hoffman-switching-lean4/blob/170722534b4e796852ab0da09626d07a6e730e6d/Hoffman_Lean4/READING_GUIDE.md) · [Reproduce](https://github.com/WeThinkIn/hoffman-switching-lean4/blob/170722534b4e796852ab0da09626d07a6e730e6d/Hoffman_Lean4/REPRODUCE.md) · [Project report](https://github.com/WeThinkIn/hoffman-switching-lean4/blob/170722534b4e796852ab0da09626d07a6e730e6d/Hoffman_Lean4/verification/ReleaseBuild.json) · [Try the example](https://wethinkin.github.io/rocky-ding-ai4science-superpower/#demo-hoffman)
 
 ### [Linear relations among lattice theta series](https://github.com/WeThinkIn/arithmetic-theta-lean4-palomar)
 
@@ -61,7 +61,7 @@ The construction gives a basis of relations with rational entries. It also selec
 
 The original formalization contains 1,199 proof modules. Exact-type and axiom checks for 103 theorems cover 13 source requirements. The original Lean proof is complete. Whole-paper semantic review and registration of the separate Palomar adaptation remain in progress.
 
-[Basis and reconstruction](https://github.com/WeThinkIn/arithmetic-theta-lean4-palomar/blob/8a87b04878421f5aa98d939e8abc6d9afd499312/ArithmeticTheta_Lean4/Lean/ConservativeImageConsumerR0268.lean#L78-L110) · [Geometric construction](https://github.com/WeThinkIn/arithmetic-theta-lean4-palomar/blob/8a87b04878421f5aa98d939e8abc6d9afd499312/ArithmeticTheta_Lean4/Review/Lean/ReviewMainTheorems.lean#L78-L101) · [Reading guide](https://github.com/WeThinkIn/arithmetic-theta-lean4-palomar/blob/8a87b04878421f5aa98d939e8abc6d9afd499312/ArithmeticTheta_Lean4/READING_GUIDE.md) · [Reproduce](https://github.com/WeThinkIn/arithmetic-theta-lean4-palomar/blob/8a87b04878421f5aa98d939e8abc6d9afd499312/ArithmeticTheta_Lean4/REPRODUCE.md) · [Project report](https://github.com/WeThinkIn/arithmetic-theta-lean4-palomar/blob/8a87b04878421f5aa98d939e8abc6d9afd499312/ArithmeticTheta_Lean4/verification/StatementReadabilityCompletionAudit.json)
+[Basis and reconstruction](https://github.com/WeThinkIn/arithmetic-theta-lean4-palomar/blob/8a87b04878421f5aa98d939e8abc6d9afd499312/ArithmeticTheta_Lean4/Lean/ConservativeImageConsumerR0268.lean#L78-L110) · [Geometric construction](https://github.com/WeThinkIn/arithmetic-theta-lean4-palomar/blob/8a87b04878421f5aa98d939e8abc6d9afd499312/ArithmeticTheta_Lean4/Review/Lean/ReviewMainTheorems.lean#L78-L101) · [Reading guide](https://github.com/WeThinkIn/arithmetic-theta-lean4-palomar/blob/8a87b04878421f5aa98d939e8abc6d9afd499312/ArithmeticTheta_Lean4/READING_GUIDE.md) · [Reproduce](https://github.com/WeThinkIn/arithmetic-theta-lean4-palomar/blob/8a87b04878421f5aa98d939e8abc6d9afd499312/ArithmeticTheta_Lean4/REPRODUCE.md) · [Project report](https://github.com/WeThinkIn/arithmetic-theta-lean4-palomar/blob/8a87b04878421f5aa98d939e8abc6d9afd499312/ArithmeticTheta_Lean4/verification/StatementReadabilityCompletionAudit.json) · [Try the example](https://wethinkin.github.io/rocky-ding-ai4science-superpower/#demo-theta)
 
 ## Physics
 

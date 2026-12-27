@@ -1,7 +1,8 @@
 """Offline regression checks for model status, catalog links and static pages."""
 import copy
 from html.parser import HTMLParser
-from pathlib import Path
+import json
+import re
 import unittest
 from urllib.parse import urlsplit
 
@@ -92,14 +93,36 @@ class CatalogTests(unittest.TestCase):
 
     def test_non_lean_project(self):
         extra = copy.deepcopy(self.first)
-        extra.update(id="new-entry", field="physics")
+        extra.update(id="new-entry", field="physics", commit="1" * 40)
+        extra["paper"]["doi"] = "10.1234/example"
         for field in ("proof", "reviews", "demo"):
             extra.pop(field, None)
         self.data["projects"].append(extra)
         validate(self.data)
         for lang in LANGS:
             self.assertIn('id="new-entry"', render(self.data, lang))
+            link = links(extra, lang)["pin"]
+            self.assertIn(link, render(self.data, lang))
+            self.assertIn(link, readme(self.data, lang))
+            self.assertNotIn("Zenodo preprint](https://doi.org/10.1234/example)", readme(self.data, lang))
             self.assertEqual(status(extra, self.data["models"][0], lang), "—")
+
+    def test_site_links_and_citations(self):
+        for lang in LANGS:
+            doc = render(self.data, lang)
+            if "website" in self.data:
+                payload = re.search('<script type="application/ld\\+json">(.+)</script>', doc)
+                structured = json.loads(payload.group(1))
+                site = self.data["website"] + ("zh/" if lang == "zh" else "")
+                self.assertEqual(structured["url"], site)
+                self.assertIn(site, readme(self.data, lang))
+                items = structured["mainEntity"]["itemListElement"]
+                self.assertEqual(len(items), len(self.data["projects"]))
+                for item, p in zip(items, self.data["projects"]):
+                    self.assertEqual(item["item"]["citation"]["url"], links(p, lang)["paper"])
+                    self.assertEqual(item["item"]["url"], links(p, lang)["repo"])
+        self.data.pop("website", None)
+        self.assertNotIn("application/ld+json", render(self.data, "zh"))
 
     def test_missing_pins_and_duplicate_keys(self):
         self.first["commit"] = "main"

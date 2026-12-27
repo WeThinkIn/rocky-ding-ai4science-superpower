@@ -4,7 +4,7 @@
 
 [English home](README.md) · [中文首页](README.zh-CN.md) · [Lean checks](verification/README.md)
 
-Rocky Ding confirms that the checked projects passed local review by the indicated models. Detailed records remain local. Model review, Lean kernel checking and journal peer review are separate processes.
+A check mark means the project passed review by that model. Rocky Ding confirms the local results. Detailed records remain private. Model review, Lean kernel checking and journal peer review are separate processes.
 
 勾选表示相应模型的审议已通过。Rocky Ding 确认了本地审议结果，详细记录保留在本地。模型审议、Lean 内核检查和期刊同行评审是三个独立环节。
 
@@ -32,6 +32,6 @@ The unit of review is the project. No public transcript, reviewed commit, date o
 
 ## Reading the table · 如何读取表格
 
-An empty record (—) means that no outcome is recorded. Only an explicit `passed` record earns a check. See the [catalog](catalog.json) for the individual entries and [contribution guide](CONTRIBUTING.md) to suggest a correction.
+A dash (—) means no outcome has been recorded. Only an explicit `passed` record earns a check. See the [catalog](catalog.json) for the individual entries and [contribution guide](CONTRIBUTING.md) to suggest a correction.
 
 横线表示尚无结论记录。只有显式记录为 `passed` 才会显示勾选。详见[原始目录](catalog.json)及[更正指引](CONTRIBUTING.md)。

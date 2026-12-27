@@ -1,10 +1,10 @@
 <!-- Generated from catalog.json with tools/build.py. See CONTRIBUTING.md. -->
 
-# ![Rocky Ding’s AI4Science Superpower](docs/assets/banner.svg)
+[![Rocky Ding’s AI4Science Superpower](docs/assets/banner.svg)](https://wethinkin.github.io/rocky-ding-ai4science-superpower/zh/)
 
-[English](README.md) · [审议来源](REVIEWS.md) · [Lean 复核](verification/README.md) · [提出问题](https://github.com/WeThinkIn/rocky-ding-ai4science-superpower/issues/new)
+[English](README.md) · [交互式研究目录](https://wethinkin.github.io/rocky-ding-ai4science-superpower/zh/) · [审议来源](REVIEWS.md) · [Lean 复核](verification/README.md) · [提出问题](https://github.com/WeThinkIn/rocky-ding-ai4science-superpower/issues/new)
 
-Rocky Ding 带领 WuJie AI 团队自主研发多个 AI Agent 集群，攻克数学与物理中的难题。研究智能体追踪文献、检验算例、寻找反例并推导证明。形式化智能体把论证写成 Lean 4 代码，交由内核检查。
+Rocky Ding 带领 WuJie AI 团队自主研发多个 AI Agent 集群，协同攻关数学与物理中的难题。研究智能体追踪文献、检验算例、寻找反例并推导证明。形式化智能体把论证写成 Lean 4 代码，交由内核检查。
 
 **欢迎复现证明、质疑假设、提出新问题，和我们一起走向通用人工智能（AGI）。**
 
@@ -31,15 +31,15 @@ $$
 \min_D \lambda_i(DRD+J_n) = \min_{s\in\lbrace -1,1\rbrace^n} \lambda_i(R+ss^{\mathsf T}) \le F_i(\lambda_i(R)).
 $$
 
-这里 D 是对角符号矩阵，Jₙ 为全一矩阵，s 是符号向量。特征值按重数从大到小排列。
+这里 R 是对称符号矩阵，D 是对角符号矩阵，Jₙ 为全一矩阵，s 是符号向量。特征值按重数从大到小排列。
 
 一个确定性算法还能用同一次切换为所有指标同时给出显式上界。它无须在每个指标上都达到最小值，五环算例展示了两者的差别。
 
 **Lean 4.33.1** · [`HoffmanReview.hoffman`](https://github.com/WeThinkIn/hoffman-switching-lean4/blob/170722534b4e796852ab0da09626d07a6e730e6d/Hoffman_Lean4/Review/Lean/ReviewStatement.lean#L136-L146)
 
-78 个模块、60 项原始签名检查和 150 份定理公理报告。验证还在全新的 Lean 内核环境中重放声明。把阈值 t 取为原第 i 大特征值 x，即得猜想中的不等式。论文附录 C 的单独枚举不在 Lean 证明范围内。
+78 个模块、60 项原始签名检查和 150 份定理公理报告。验证还在全新的 Lean 内核环境中重放声明。把 Lean 陈述中的阈值 t 取为原第 i 大特征值 x，即得到 Alan J. Hoffman 在 1974 年国际数学家大会上提出的第 6 个问题中的不等式。论文附录 C 的单独枚举不在 Lean 证明范围内。
 
-[原始陈述](https://github.com/WeThinkIn/hoffman-switching-lean4/blob/170722534b4e796852ab0da09626d07a6e730e6d/Hoffman_Lean4/HoffmanRoots.lean#L38-L96) · [全部指标的同时控制](https://github.com/WeThinkIn/hoffman-switching-lean4/blob/170722534b4e796852ab0da09626d07a6e730e6d/Hoffman_Lean4/Review/Lean/ReviewUniform.lean#L80-L89) · [数学导读](https://github.com/WeThinkIn/hoffman-switching-lean4/blob/170722534b4e796852ab0da09626d07a6e730e6d/Hoffman_Lean4/Review/REVIEW_GUIDE.zh-CN.md) · [复现方法](https://github.com/WeThinkIn/hoffman-switching-lean4/blob/170722534b4e796852ab0da09626d07a6e730e6d/Hoffman_Lean4/REPRODUCE.md) · [项目验证报告](https://github.com/WeThinkIn/hoffman-switching-lean4/blob/170722534b4e796852ab0da09626d07a6e730e6d/Hoffman_Lean4/verification/ReleaseBuild.json)
+[原始陈述](https://github.com/WeThinkIn/hoffman-switching-lean4/blob/170722534b4e796852ab0da09626d07a6e730e6d/Hoffman_Lean4/HoffmanRoots.lean#L38-L96) · [全部指标的同时控制](https://github.com/WeThinkIn/hoffman-switching-lean4/blob/170722534b4e796852ab0da09626d07a6e730e6d/Hoffman_Lean4/Review/Lean/ReviewUniform.lean#L80-L89) · [数学导读](https://github.com/WeThinkIn/hoffman-switching-lean4/blob/170722534b4e796852ab0da09626d07a6e730e6d/Hoffman_Lean4/Review/REVIEW_GUIDE.zh-CN.md) · [复现方法](https://github.com/WeThinkIn/hoffman-switching-lean4/blob/170722534b4e796852ab0da09626d07a6e730e6d/Hoffman_Lean4/REPRODUCE.md) · [项目验证报告](https://github.com/WeThinkIn/hoffman-switching-lean4/blob/170722534b4e796852ab0da09626d07a6e730e6d/Hoffman_Lean4/verification/ReleaseBuild.json) · [交互算例](https://wethinkin.github.io/rocky-ding-ai4science-superpower/zh/#demo-hoffman)
 
 ### [格的 Theta 级数之间的线性关系](https://github.com/WeThinkIn/arithmetic-theta-lean4-palomar)
 
@@ -61,7 +61,7 @@ $$
 
 原始形式化包含 1,199 个证明模块。103 项精确类型和公理检查覆盖原始的 13 项要求。原始 Lean 证明已完成。另一份 Palomar 适配版的整篇语义验收和注册仍在进行。
 
-[基与重构](https://github.com/WeThinkIn/arithmetic-theta-lean4-palomar/blob/8a87b04878421f5aa98d939e8abc6d9afd499312/ArithmeticTheta_Lean4/Lean/ConservativeImageConsumerR0268.lean#L78-L110) · [几何构造](https://github.com/WeThinkIn/arithmetic-theta-lean4-palomar/blob/8a87b04878421f5aa98d939e8abc6d9afd499312/ArithmeticTheta_Lean4/Review/Lean/ReviewMainTheorems.lean#L78-L101) · [数学导读](https://github.com/WeThinkIn/arithmetic-theta-lean4-palomar/blob/8a87b04878421f5aa98d939e8abc6d9afd499312/ArithmeticTheta_Lean4/Review/REVIEW_GUIDE.zh-CN.md) · [复现方法](https://github.com/WeThinkIn/arithmetic-theta-lean4-palomar/blob/8a87b04878421f5aa98d939e8abc6d9afd499312/ArithmeticTheta_Lean4/REPRODUCE.md) · [项目验证报告](https://github.com/WeThinkIn/arithmetic-theta-lean4-palomar/blob/8a87b04878421f5aa98d939e8abc6d9afd499312/ArithmeticTheta_Lean4/verification/StatementReadabilityCompletionAudit.json)
+[基与重构](https://github.com/WeThinkIn/arithmetic-theta-lean4-palomar/blob/8a87b04878421f5aa98d939e8abc6d9afd499312/ArithmeticTheta_Lean4/Lean/ConservativeImageConsumerR0268.lean#L78-L110) · [几何构造](https://github.com/WeThinkIn/arithmetic-theta-lean4-palomar/blob/8a87b04878421f5aa98d939e8abc6d9afd499312/ArithmeticTheta_Lean4/Review/Lean/ReviewMainTheorems.lean#L78-L101) · [数学导读](https://github.com/WeThinkIn/arithmetic-theta-lean4-palomar/blob/8a87b04878421f5aa98d939e8abc6d9afd499312/ArithmeticTheta_Lean4/Review/REVIEW_GUIDE.zh-CN.md) · [复现方法](https://github.com/WeThinkIn/arithmetic-theta-lean4-palomar/blob/8a87b04878421f5aa98d939e8abc6d9afd499312/ArithmeticTheta_Lean4/REPRODUCE.md) · [项目验证报告](https://github.com/WeThinkIn/arithmetic-theta-lean4-palomar/blob/8a87b04878421f5aa98d939e8abc6d9afd499312/ArithmeticTheta_Lean4/verification/StatementReadabilityCompletionAudit.json) · [交互算例](https://wethinkin.github.io/rocky-ding-ai4science-superpower/zh/#demo-theta)
 
 ## 物理
 

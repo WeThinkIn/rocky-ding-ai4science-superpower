@@ -1,6 +1,7 @@
 {
   "name": "Rocky Ding’s AI4Science Superpower",
   "repository": "WeThinkIn/rocky-ding-ai4science-superpower",
+  "website": "https://wethinkin.github.io/rocky-ding-ai4science-superpower/",
   "fields": {
     "mathematics": {"en": "Mathematics", "zh": "数学"},
     "physics": {"en": "Physics", "zh": "物理"}
@@ -29,8 +30,8 @@
         "tex": "\\min_D \\lambda_i(DRD+J_n) = \\min_{s\\in\\lbrace -1,1\\rbrace^n} \\lambda_i(R+ss^{\\mathsf T}) \\le F_i(\\lambda_i(R)).",
         "plain": "min_D λ_i(DRD + J_n) = min_s λ_i(R + ss^T) ≤ F_i(λ_i(R))",
         "note": {
-          "en": "Here D is a diagonal sign matrix, Jₙ is the all-ones matrix and s is a sign vector. The eigenvalues are ordered from largest to smallest, with multiplicity.",
-          "zh": "这里 D 是对角符号矩阵，Jₙ 为全一矩阵，s 是符号向量。特征值按重数从大到小排列。"
+          "en": "Here R is a symmetric sign matrix, D is a diagonal sign matrix, Jₙ is the all-ones matrix and s is a sign vector. The eigenvalues are ordered from largest to smallest, with multiplicity.",
+          "zh": "这里 R 是对称符号矩阵，D 是对角符号矩阵，Jₙ 为全一矩阵，s 是符号向量。特征值按重数从大到小排列。"
         }
       },
       "repo": "WeThinkIn/hoffman-switching-lean4",
@@ -58,8 +59,8 @@
           "zh": "78 个模块、60 项原始签名检查和 150 份定理公理报告。验证还在全新的 Lean 内核环境中重放声明。"
         },
         "scope": {
-          "en": "To recover the original inequality, set the threshold t to the original i-th largest eigenvalue x. The separate enumeration in Appendix C lies outside the Lean proof.",
-          "zh": "把阈值 t 取为原第 i 大特征值 x，即得猜想中的不等式。论文附录 C 的单独枚举不在 Lean 证明范围内。"
+          "en": "To recover Alan J. Hoffman’s question (ICM 1974, item 6), set the threshold t in the Lean statement to the original i-th largest eigenvalue x. The separate enumeration in Appendix C lies outside the Lean proof.",
+          "zh": "把 Lean 陈述中的阈值 t 取为原第 i 大特征值 x，即得到 Alan J. Hoffman 在 1974 年国际数学家大会上提出的第 6 个问题中的不等式。论文附录 C 的单独枚举不在 Lean 证明范围内。"
         }
       },
       "demo": "cycle",

@@ -1,5 +1,6 @@
 """Bilingual static pages. The mathematical illustrations run entirely in the browser."""
 from html import escape
+import json
 import re
 from string import Template
 
@@ -31,7 +32,7 @@ def experiment(p, lang):
                         presets=tr("Sign choices", "符号选择"),
                         equal=tr("All positive", "全为正"), rule=tr("Algorithm", "算法输出"),
                         optimal=tr("Minimum", "最优选择"),
-                        explanation=tr("The algorithm reads 15 entries and returns a value of 2. Among all 32 sign choices, the minimum is the unique root of x³ − 8x² + 8 = 0 in (1, 2).",
+                        explanation=tr("The algorithm reads 15 entries and chooses signs giving a third eigenvalue of 2. Among all 32 sign choices, the minimum is the unique root of x³ − 8x² + 8 = 0 in (1, 2).",
                                        "算法读取 15 个条目，所选符号对应的值为 2。在全部 32 种符号选择中，最小值是方程 x³ − 8x² + 8 = 0 在 (1, 2) 中的唯一根。"))
     return template("lattice", **args,
                     heading=tr("Count lattice points", "数一数格点"),
@@ -81,6 +82,8 @@ def research_card(p, lang):
             <div class="inlinks">{' '.join(extra)}</div>
           </details>'''
         actions.append(anchor(urls["replication"], tr("Reproduce ↗", "复现方法 ↗")))
+    else:
+        actions.append(anchor(urls["pin"], p["commit"][:10]))
     if p.get("demo"):
         actions.append(anchor("#demo-" + p["id"], tr("Example ↓", "交互算例 ↓")))
     return f'''<article class="card" id="{p['id']}">
@@ -95,6 +98,42 @@ def research_card(p, lang):
           </div>
           <div class="inlinks">{' '.join(actions)}</div>
         </article>'''
+
+
+def web_metadata(data, lang):
+    """Describe the published page and the linked preprints."""
+    if "website" not in data:
+        return ""
+    base = data["website"]
+    url = base + ("zh/" if lang == "zh" else "")
+    preview = base + "assets/share.png"
+    projects = []
+    for i, p in enumerate(data["projects"], 1):
+        dest = links(p, lang)
+        projects.append({
+            "@type": "ListItem", "position": i,
+            "item": {
+                "@type": "CreativeWork", "name": p["title"][lang],
+                "url": dest["repo"], "about": p["subject"][lang],
+                "citation": {"@type": "ScholarlyArticle", "name": p["paper"]["title"],
+                             "url": dest["paper"], "datePublished": p["paper"]["date"]}
+            },
+        })
+    page = {
+        "@context": "https://schema.org", "@type": "CollectionPage",
+        "name": data["name"], "url": url, "image": preview,
+        "inLanguage": "zh-CN" if lang == "zh" else "en",
+        "mainEntity": {"@type": "ItemList", "itemListElement": projects},
+    }
+    payload = json.dumps(page, ensure_ascii=False).replace("<", r"\u003c")
+    return f'''  <link rel="canonical" href="{escape(url)}">
+  <meta property="og:url" content="{escape(url)}">
+  <meta property="og:image" content="{escape(preview)}">
+  <meta property="og:image:alt" content="{escape(data['name'])}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{payload}</script>'''
 
 
 def render(data, lang):
@@ -129,13 +168,10 @@ def render(data, lang):
             note = escape(empty(field[lang], lang))
             result_sections.append(f'<section id="{key}" class="empty">{heading}<p>{note}</p></section>')
     examples = "\n".join(experiment(p, lang) for p in data["projects"] if "demo" in p)
-    canonical = ""
-    if "website" in data:
-        site = escape(data["website"]) + tr("", "zh/")
-        canonical = f'<link rel="canonical" href="{site}">'
+    canonical = web_metadata(data, lang)
     return template("page", page_title=escape(data["name"]) + tr("", " · 研究目录"),
                     name=escape(data["name"]), locale=tr("en", "zh-CN"),
-                    description=tr("Explore WuJie AI’s mathematical research, Lean 4 proofs and model reviews, led by Rocky Ding.",
+                    description=tr("Explore Rocky Ding’s AI4Science research in mathematics and physics, with preprints, reproducible Lean 4 proofs and model reviews.",
                                    "了解 Rocky Ding 领导的 WuJie AI 智能体集群的科研成果，查阅 Lean 4 证明与大模型审议记录。"),
                     base=tr(".", ".."), alt_lang=tr("zh-CN", "en"),
                     alternate=tr("./zh/index.html", "../index.html"), canonical=canonical,

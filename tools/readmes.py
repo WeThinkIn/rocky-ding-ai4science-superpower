@@ -42,7 +42,10 @@ def readme(data, lang):
     nav += [(tr("Review records", "审议来源"), "REVIEWS.md"),
             (tr("Lean rechecks", "Lean 复核"), "verification/README.md"),
             (tr("Propose a problem", "提出问题"), f"{repo}/issues/new")]
-    parts = [NOTICE, f"# ![{data['name']}](docs/assets/banner.svg)", bullet_links(nav),
+    banner = f"![{data['name']}](docs/assets/banner.svg)"
+    if "website" in data:
+        banner = f"[{banner}]({site})"
+    parts = [NOTICE, banner, bullet_links(nav),
              intro(lang), f"**{invitation(lang)}**",
              "## " + tr("AI model peer review", "大模型同行审议"),
              review_table(data, lang), review_note(lang)]
@@ -54,14 +57,16 @@ def readme(data, lang):
             parts.append(empty(field, lang))
         for p in projects:
             urls = links(p, lang)
+            host = "Zenodo " if p["paper"]["doi"].startswith("10.5281/zenodo.") else ""
             parts += [f"### [{p['title'][lang]}]({urls['repo']})",
-                      f"**{p['subject'][lang]}** · [Zenodo {tr('preprint', '预印本')}]({urls['paper']}) · {p['paper']['date']}",
+                      f"**{p['subject'][lang]}** · [{host}{tr('preprint', '预印本')}]({urls['paper']}) · {p['paper']['date']}",
                       f"*{p['question'][lang]}*", p["result"][lang]]
             if "equation" in p:
                 equation = p["equation"]
                 parts += ["$$\n" + equation["tex"] + "\n$$", equation["note"][lang]]
             parts.append(p["extension"][lang])
             if "proof" not in p:
+                parts.append(f"[{tr('Source revision', '来源版本')} {p['commit'][:10]}]({urls['pin']})")
                 continue
             proof = p["proof"]
             parts.append(f"**Lean {proof['version']}** · [`{proof['declaration']}`]({urls['main']})")
@@ -108,7 +113,7 @@ def reviews(data):
             rows.append(row([name, status(p, name, "en"), source]))
         parts.append("\n".join(rows))
     parts += ["## Reading the table · 如何读取表格",
-              ("An empty record (—) means that no outcome is recorded. Only an explicit `passed` record earns a check. "
+              ("A dash (—) means no outcome has been recorded. Only an explicit `passed` record earns a check. "
                "See the [catalog](catalog.json) for the individual entries and [contribution guide](CONTRIBUTING.md) to suggest a correction."),
               "横线表示尚无结论记录。只有显式记录为 `passed` 才会显示勾选。详见[原始目录](catalog.json)及[更正指引](CONTRIBUTING.md)。"]
     return "\n\n".join(parts) + "\n"

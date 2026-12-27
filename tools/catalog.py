@@ -62,11 +62,14 @@ def validate(data):
     require(models and len(set(models)) == len(models), "Missing or duplicate models")
     for model in models:
         text(model)
+    require(not (set(data["fields"]) & {"top", "reviews", "research", "examples", "disclosure"}),
+            "A field name conflicts with a page section")
     seen = set(data["fields"]) | {"top", "reviews", "research", "examples", "disclosure"}
     demos = set()
     for p in data["projects"]:
         key = p["id"]
         require(re.fullmatch(SLUG, key) and key not in seen, f"Invalid or duplicate ID {key}")
+        require(not key.startswith("demo-"), "Project IDs starting with demo- are reserved")
         seen.add(key)
         require(p["field"] in data["fields"], f"Unknown field for {key}")
         require(re.fullmatch(REPO, p["repo"]), f"Bad repository for {key}")
@@ -140,9 +143,9 @@ def status(p, model, lang):
 
 def intro(lang):
     if lang == "zh":
-        return ("Rocky Ding 带领 WuJie AI 团队自主研发多个 AI Agent 集群，攻克数学与物理中的难题。"
+        return ("Rocky Ding 带领 WuJie AI 团队自主研发多个 AI Agent 集群，协同攻关数学与物理中的难题。"
                 "研究智能体追踪文献、检验算例、寻找反例并推导证明。形式化智能体把论证写成 Lean 4 代码，交由内核检查。")
-    return ("Rocky Ding leads the development of WuJie AI’s in-house agent clusters to tackle open problems in mathematics and physics. "
+    return ("Rocky Ding leads the WuJie AI team in building and running clusters of AI agents to tackle open problems in mathematics and physics. "
             "Research agents trace the literature, test examples, search for counterexamples and develop proofs. "
             "Formalization agents translate the arguments into Lean 4 for the kernel to check.")
 
@@ -158,7 +161,7 @@ def review_note(lang):
     if lang == "zh":
         return ("勾选表示相应模型的审议已通过。Rocky Ding 确认了本地审议结果，详细记录保留在本地。"
                 "模型审议、Lean 内核检查和期刊同行评审是三个独立环节。")
-    return ("Rocky Ding confirms that the checked projects passed local review by the indicated models. Detailed records remain local. "
+    return ("A check mark means the project passed review by that model. Rocky Ding confirms the local results. Detailed records remain private. "
             "Model review, Lean kernel checking and journal peer review are separate processes.")
 
 
