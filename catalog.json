@@ -1,0 +1,133 @@
+{
+  "name": "Rocky Ding’s AI4Science Superpower",
+  "repository": "WeThinkIn/rocky-ding-ai4science-superpower",
+  "fields": {
+    "mathematics": {"en": "Mathematics", "zh": "数学"},
+    "physics": {"en": "Physics", "zh": "物理"}
+  },
+  "models": ["GPT-6.3-Astra", "Kimi K3"],
+  "projects": [
+    {
+      "id": "hoffman",
+      "field": "mathematics",
+      "subject": {"en": "Spectral graph theory and matrix analysis", "zh": "谱图论与矩阵分析"},
+      "title": {"en": "Hoffman’s switching problem for sign matrices", "zh": "Hoffman 符号矩阵特征值猜想"},
+      "short": {"en": "Hoffman switching", "zh": "Hoffman 矩阵切换"},
+      "question": {
+        "en": "Can we choose which rows and matching columns of a symmetric sign matrix to negate so that, after adding the all-ones matrix, the i-th largest eigenvalue stays under control?",
+        "zh": "对称符号矩阵加上全一矩阵后，第 i 大特征值可能增大。能否在相加前同时翻转某些行及对应列的符号，控制这个特征值？"
+      },
+      "result": {
+        "en": "For every positive index i, a suitable switch gives an upper bound depending only on i and the original i-th largest eigenvalue. This holds for every matrix size n ≥ i, with either sign allowed on the diagonal. The bounding function can be taken nondecreasing and zero on nonpositive inputs.",
+        "zh": "对任意正整数 i，总能找到一种切换，使新的第 i 大特征值只受 i 和原第 i 大特征值控制。这个上界与矩阵阶数无关，允许对角元任取正负号，还可取为在非正半轴上恒为零的非减函数。"
+      },
+      "extension": {
+        "en": "A deterministic algorithm also chooses a single switch that gives explicit upper bounds at all indices simultaneously. The five-cycle example shows why this need not give a minimum at every index.",
+        "zh": "一个确定性算法还能用同一次切换为所有指标同时给出显式上界。它无须在每个指标上都达到最小值，五环算例展示了两者的差别。"
+      },
+      "equation": {
+        "tex": "\\min_D \\lambda_i(DRD+J_n) = \\min_{s\\in\\lbrace -1,1\\rbrace^n} \\lambda_i(R+ss^{\\mathsf T}) \\le F_i(\\lambda_i(R)).",
+        "plain": "min_D λ_i(DRD + J_n) = min_s λ_i(R + ss^T) ≤ F_i(λ_i(R))",
+        "note": {
+          "en": "Here D is a diagonal sign matrix, Jₙ is the all-ones matrix and s is a sign vector. The eigenvalues are ordered from largest to smallest, with multiplicity.",
+          "zh": "这里 D 是对角符号矩阵，Jₙ 为全一矩阵，s 是符号向量。特征值按重数从大到小排列。"
+        }
+      },
+      "repo": "WeThinkIn/hoffman-switching-lean4",
+      "commit": "170722534b4e796852ab0da09626d07a6e730e6d",
+      "paper": {
+        "title": "Hoffman's switching problem for symmetric sign matrices",
+        "doi": "10.5281/zenodo.25594660",
+        "date": "2026-12-24"
+      },
+      "proof": {
+        "version": "4.33.1",
+        "base": "Hoffman_Lean4",
+        "declaration": "HoffmanReview.hoffman",
+        "main": "Review/Lean/ReviewStatement.lean#L136-L146",
+        "companion": "HoffmanRoots.lean#L38-L96",
+        "companion_title": {"en": "Original statement", "zh": "原始陈述"},
+        "further": "Review/Lean/ReviewUniform.lean#L80-L89",
+        "further_title": {"en": "All indices at once", "zh": "全部指标的同时控制"},
+        "example": "Review/Lean/ReviewCycle.lean#L29-L44",
+        "guide": {"en": "READING_GUIDE.md", "zh": "Review/REVIEW_GUIDE.zh-CN.md"},
+        "replication": "REPRODUCE.md",
+        "report": "verification/ReleaseBuild.json",
+        "checks": {
+          "en": "Verification covers 78 modules, 60 original signatures and axiom reports for 150 theorems. It also replays the declarations in a fresh Lean kernel.",
+          "zh": "78 个模块、60 项原始签名检查和 150 份定理公理报告。验证还在全新的 Lean 内核环境中重放声明。"
+        },
+        "scope": {
+          "en": "To recover the original inequality, set the threshold t to the original i-th largest eigenvalue x. The separate enumeration in Appendix C lies outside the Lean proof.",
+          "zh": "把阈值 t 取为原第 i 大特征值 x，即得猜想中的不等式。论文附录 C 的单独枚举不在 Lean 证明范围内。"
+        }
+      },
+      "demo": "cycle",
+      "reviews": {
+        "GPT-6.3-Astra": {"status": "passed", "source": "local", "reported_by": "Rocky Ding"},
+        "Kimi K3": {"status": "passed", "source": "local", "reported_by": "Rocky Ding"}
+      }
+    },
+    {
+      "id": "theta",
+      "field": "mathematics",
+      "subject": {"en": "Number theory and arithmetic geometry", "zh": "数论与算术几何"},
+      "title": {"en": "Linear relations among lattice theta series", "zh": "格的 Theta 级数之间的线性关系"},
+      "short": {"en": "Arithmetic theta series", "zh": "算术 Theta 级数"},
+      "question": {
+        "en": "Can finitely many coefficients detect every complex linear relation among infinite theta series?",
+        "zh": "只看有限个系数，能否判定无穷 Theta 级数之间的全部复线性关系？"
+      },
+      "result": {
+        "en": "For any nonempty finite family of positive-definite even integral lattices of the same rank, an explicit cutoff suffices. At that cutoff and above, the rational coefficient matrix has exactly the same complex kernel as the map defined by the full formal series.",
+        "zh": "对同秩正定偶整格的任意非空有限族，证明给出了显式截断界。达到该界后，有限有理系数矩阵在复数域上的核恰好等于完整形式级数所定义的线性映射的核。"
+      },
+      "extension": {
+        "en": "The construction gives a basis of relations with rational entries. It also selects a basis from the input series in which every input series has unique rational coordinates.",
+        "zh": "构造还给出了复关系空间的一组由有理向量组成的基，并从输入级数中选出像空间的基。每个输入级数在这组基下都有唯一的有理坐标。"
+      },
+      "equation": {
+        "tex": "\\ker \\Theta_A = \\ker\\bigl(M_B(A) \\otimes_{\\mathbb Q} \\mathbb C\\bigr) \\qquad (B \\ge B_0(A)).",
+        "plain": "ker Θ_A = ker (M_B(A) ⊗_ℚ ℂ)   (B ≥ B_0(A))",
+        "note": {
+          "en": "The map Θ sends a weight vector to the corresponding linear combination of theta series. Each column of the matrix lists the coefficients of one series in degrees 0 through B.",
+          "zh": "映射 Θ 把权向量映到相应的 Theta 级数线性组合。矩阵的每一列给出一个级数从 0 次至 B 次的系数。"
+        }
+      },
+      "repo": "WeThinkIn/arithmetic-theta-lean4-palomar",
+      "commit": "8a87b04878421f5aa98d939e8abc6d9afd499312",
+      "paper": {
+        "title": "A Proof of the Purely Arithmetic Characterization of Linear Relations among Theta Series of Quadratic Lattices",
+        "doi": "10.5281/zenodo.23938214",
+        "date": "2026-11-04"
+      },
+      "proof": {
+        "version": "4.33.1",
+        "base": "ArithmeticTheta_Lean4",
+        "declaration": "ArithmeticThetaSharpKernelR0195.sharp_matrix_kernel",
+        "main": "Lean/SharpMatrixKernelR0195.lean#L15-L48",
+        "companion": "Lean/ConservativeImageConsumerR0268.lean#L78-L110",
+        "companion_title": {"en": "Basis and reconstruction", "zh": "基与重构"},
+        "further": "Review/Lean/ReviewMainTheorems.lean#L78-L101",
+        "further_title": {"en": "Geometric construction", "zh": "几何构造"},
+        "example": "Lean/Det80CoefficientMinor.lean#L256-L285",
+        "guide": {"en": "READING_GUIDE.md", "zh": "Review/REVIEW_GUIDE.zh-CN.md"},
+        "replication": "REPRODUCE.md",
+        "report": "verification/StatementReadabilityCompletionAudit.json",
+        "checks": {
+          "en": "The original formalization contains 1,199 proof modules. Exact-type and axiom checks for 103 theorems cover 13 source requirements.",
+          "zh": "原始形式化包含 1,199 个证明模块。103 项精确类型和公理检查覆盖原始的 13 项要求。"
+        },
+        "scope": {
+          "en": "The original Lean proof is complete. Whole-paper semantic review and registration of the separate Palomar adaptation remain in progress.",
+          "zh": "原始 Lean 证明已完成。另一份 Palomar 适配版的整篇语义验收和注册仍在进行。"
+        }
+      },
+      "demo": "lattice",
+      "reviews": {
+        "GPT-6.3-Astra": {"status": "passed", "source": "local", "reported_by": "Rocky Ding"},
+        "Kimi K3": {"status": "passed", "source": "local", "reported_by": "Rocky Ding"}
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+<article class="experiment" id="demo-$slug">
+  <p class="label">$label</p>
+  <h3>$heading</h3>
+  <p>$caption</p>
+  <div class="instrument" data-example="cycle" hidden>
+    <div class="playground">
+      <div class="pentagon" role="group" aria-label="$toggle">
+        <svg class="edges" viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="76" fill="none" stroke="currentColor" stroke-dasharray="2 5"/>
+          <path d="M100 24 172.28 76.51 144.67 161.49 55.33 161.49 27.72 76.51Z" fill="none" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        $vertices
+      </div>
+      <div class="instrument-output" aria-live="polite" aria-atomic="true">
+        <span class="small-label">λ₃(R + ssᵀ)</span>
+        <strong data-value></strong>
+        <span data-pattern></span>
+        <span data-changes></span>
+      </div>
+    </div>
+    <div class="controls" role="group" aria-label="$presets">
+      <button type="button" data-signs="+++++">$equal</button>
+      <button type="button" data-signs="++++-">$rule</button>
+      <button type="button" data-signs="+-+-+">$optimal</button>
+    </div>
+  </div>
+  <p class="explain">$explanation</p>
+  <a class="text-link" href="$source">$proof <span aria-hidden="true">↗</span></a>
+</article>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="$locale">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$page_title</title>
+  <meta name="description" content="$description">
+  <meta name="theme-color" content="#071f32">
+  <meta property="og:title" content="$page_title">
+  <meta property="og:description" content="$description">
+  <meta property="og:type" content="website">
+$canonical
+  <link rel="icon" type="image/svg+xml" href="$base/assets/mark.svg">
+  <link rel="alternate" hreflang="$alt_lang" href="$alternate">
+  <link rel="stylesheet" href="$base/assets/index.css">
+  <script src="$base/assets/examples.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#reviews">$skip</a>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><img src="$base/assets/mark.svg" width="39" height="39" alt="">WuJie AI</a>
+    <nav aria-label="$nav_title">
+      <a href="#reviews">$reviews_link</a>
+      <a href="#research">$research_link</a>
+      <a href="#examples">$example_link</a>
+    </nav>
+    <div class="actions">
+      <a class="lang" href="$alternate" hreflang="$alt_lang" lang="$alt_lang">$switch</a>
+      <a class="github" href="$git">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="mast">
+    <div class="wrap intro">
+      <div class="identity">
+        <p class="eyebrow">$tagline</p>
+        <h1><em>Rocky Ding’s</em> AI4Science Superpower<span>.</span></h1>
+        <p class="mission">$mission</p>
+      </div>
+      <img class="illustration" src="$base/assets/surface.svg" alt="$art_alt" width="612" height="368">
+    </div>
+  </div>
+  <section class="wrap ledger" id="reviews">
+    <div class="section-title">
+      <h2>$review_title</h2>
+      <a class="text-link" href="$git/blob/main/REVIEWS.md">$review_link <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="table-scroll">
+      <table class="reviews" aria-describedby="disclosure">
+        <thead><tr>$table_head</tr></thead>
+        <tbody>$table_body</tbody>
+      </table>
+    </div>
+    <p class="note" id="disclosure">$disclosure</p>
+  </section>
+  <div class="wrap results" id="research">
+    <div class="section-title">
+      <h2>$results_title</h2>
+      <a class="text-link" href="$git/blob/main/verification/README.md">$audit_link <span aria-hidden="true">↗</span></a>
+    </div>
+    $research
+  </div>
+  <section class="wrap labs" id="examples">
+    <div class="section-title">
+      <h2>$labs_title</h2>
+    </div>
+    <p class="note">$labs_note</p>
+    <noscript><p>$script_note</p></noscript>
+    <div class="grid">$examples</div>
+  </section>
+</main>
+<footer>
+  <div class="wrap closing">
+    <div>
+      <h2>$invite_title</h2>
+      <p>$invitation</p>
+    </div>
+    <a class="cta" href="$git/issues/new">$suggest <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="wrap end">
+    <a href="$git">$name</a>
+    <a href="#top">$top <span aria-hidden="true">↑</span></a>
+  </div>
+</footer>
+</body>
+</html>
